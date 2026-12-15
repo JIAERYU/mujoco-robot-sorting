@@ -1,0 +1,219 @@
+<?xml version="1.0" ?>
+<mujoco model="Robot Arm Lab">
+  
+    
+  <compiler angle="radian" autolimits="true"/>
+  
+    
+  <option timestep="0.0005" integrator="implicitfast" cone="elliptic" impratio="30" gravity="0 0 -9.81" iterations="60" tolerance="1e-10"/>
+  
+    
+  <size memory="24M"/>
+  
+    
+  <statistic center=".02 .09 .035" extent=".43"/>
+  
+    
+  <visual>
+    <global azimuth="90" elevation="-36" offwidth="1280" offheight="960" fovy="38"/>
+    
+    
+    <quality shadowsize="2048" offsamples="2"/>
+    <map znear=".005" zfar="10" shadowscale="1.5"/>
+    
+    
+    <headlight ambient=".46 .46 .46" diffuse=".42 .42 .42" specular=".12 .12 .12"/>
+  </visual>
+  
+    
+  <default>
+    
+    
+    <geom contype="0" conaffinity="0" group="1" density="360"/>
+    
+    
+    <default class="solid">
+      <geom contype="1" conaffinity="1" friction="1.2 .001 .0001" solref=".003 1" solimp=".97 .995 .0005"/>
+    </default>
+    
+    
+  </default>
+  <asset>
+    <material name="red" rgba=".96 .083 .057 1" specular=".24" shininess=".35"/>
+    <material name="blue" rgba=".028 .32 .98 1" specular=".24" shininess=".35"/>
+    <material name="snow" rgba=".88 .94 .99 1" specular=".24" shininess=".35"/>
+    <material name="navy" rgba=".075 .13 .21 1" specular=".24" shininess=".35"/>
+    <material name="steel" rgba=".35 .44 .54 1" specular=".24" shininess=".35"/>
+    <material name="mint" rgba=".02 .73 .66 1" specular=".24" shininess=".35"/>
+    <material name="black" rgba=".024 .05 .085 1" specular=".24" shininess=".35"/>
+    <material name="table" rgba=".41 .51 .59 1" specular=".24" shininess=".35"/>
+    <material name="ink" rgba=".23 .33 .42 1" specular=".24" shininess=".35"/>
+    <material name="light" rgba=".69 .81 .87 1" specular=".24" shininess=".35"/>
+    <material name="orange" rgba="1 .55 .06 1" specular=".24" shininess=".35"/>
+  </asset>
+  <worldbody>
+    
+    
+    <light pos="-.23 -.2 .56" dir=".36 .42 -1" directional="true" diffuse=".57 .56 .54" specular=".18 .18 .18"/>
+    
+    
+    <light pos=".3 .28 .48" dir="-.4 -.2 -1" directional="true" castshadow="false" diffuse=".26 .29 .33"/>
+    
+    
+    <camera name="overview" pos=".30 -.48 .438" xyaxes=".9 .43 0 -.235 .49 .84" fovy="36"/>
+    
+    
+    <camera name="top" pos=".03 .09 .50" fovy="42"/>
+    
+    
+    <geom type="plane" size="2 2 .1" pos="0 0 -.026" material="navy" group="0"/>
+    
+    
+    <geom type="box" pos="0.03 0.09 -0.015" size="0.244 0.183 0.01" material="black"/>
+    <geom type="box" pos="0.03 0.09 -0.007" size="0.241 0.18 0.002" material="mint"/>
+    <geom type="box" pos="0.03 0.09 -0.0025" size="0.24 0.179 0.0025" material="table" name="bench" class="solid" group="0"/>
+    <geom type="box" pos="-0.2 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.18 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.16 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.14 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.12 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.1 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.08 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.06 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.04 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="-0.02 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0 0.09 0" size="0.00013 0.178 1.5e-05" material="ink"/>
+    <geom type="box" pos="0.02 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.04 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.06 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.08 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.1 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.12 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.14 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.16 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.18 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.2 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.22 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.24 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.26 0.09 0" size="0.00013 0.178 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 -0.08 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 -0.06 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 -0.04 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 -0.02 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0 0" size="0.239 0.00013 1.5e-05" material="ink"/>
+    <geom type="box" pos="0.03 0.02 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.04 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.06 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.08 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.1 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.12 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.14 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.16 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.18 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.2 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.22 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.24 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="box" pos="0.03 0.26 0" size="0.239 0.00013 1.5e-05" material="steel"/>
+    <geom type="cylinder" pos="-0.198 -0.077 0" size="0.004 0.00025" material="navy"/>
+    <geom type="cylinder" pos="-0.198 -0.077 0.00025" size="0.002 0.0001" material="light"/>
+    <geom type="cylinder" pos="-0.198 0.257 0" size="0.004 0.00025" material="navy"/>
+    <geom type="cylinder" pos="-0.198 0.257 0.00025" size="0.002 0.0001" material="light"/>
+    <geom type="cylinder" pos="0.258 -0.077 0" size="0.004 0.00025" material="navy"/>
+    <geom type="cylinder" pos="0.258 -0.077 0.00025" size="0.002 0.0001" material="light"/>
+    <geom type="cylinder" pos="0.258 0.257 0" size="0.004 0.00025" material="navy"/>
+    <geom type="cylinder" pos="0.258 0.257 0.00025" size="0.002 0.0001" material="light"/>
+    <geom type="box" pos="-0.144 0.08 0.005" size="0.001 0.017 0.005" material="red" class="solid"/>
+    <geom type="box" pos="-0.12 0.064 0.005" size="0.023 0.001 0.005" material="red" class="solid"/>
+    <geom type="box" pos="-0.096 0.08 0.005" size="0.001 0.017 0.005" material="red" class="solid"/>
+    <geom type="box" pos="-0.12 0.096 0.005" size="0.023 0.001 0.005" material="red" class="solid"/>
+    <geom type="box" pos="-0.12 0.08 0" size="0.0229 0.0149 5e-05" material="light"/>
+    <geom type="box" pos="-0.104 0.12 0.005" size="0.001 0.017 0.005" material="blue" class="solid"/>
+    <geom type="box" pos="-0.08 0.104 0.005" size="0.023 0.001 0.005" material="blue" class="solid"/>
+    <geom type="box" pos="-0.056 0.12 0.005" size="0.001 0.017 0.005" material="blue" class="solid"/>
+    <geom type="box" pos="-0.08 0.136 0.005" size="0.023 0.001 0.005" material="blue" class="solid"/>
+    <geom type="box" pos="-0.08 0.12 0" size="0.0229 0.0149 5e-05" material="light"/>
+    <geom type="box" pos="0 -0.056 0.005" size="0.033 0.023 0.005" material="navy"/>
+    <geom type="box" pos="0 -0.056 0.046" size="0.016 0.014 0.04" material="snow"/>
+    <geom type="box" pos="0 -0.07 0.046" size="0.01 0.001 0.034" material="steel"/>
+    <geom type="box" pos="0 -0.028 0.088" size="0.016 0.042 0.008" material="navy"/>
+    <geom type="cylinder" pos="-0.025 -0.067 0.01" size="0.0025 0.001" material="steel"/>
+    <geom type="cylinder" pos="-0.025 -0.045 0.01" size="0.0025 0.001" material="steel"/>
+    <geom type="cylinder" pos="0.025 -0.067 0.01" size="0.0025 0.001" material="steel"/>
+    <geom type="cylinder" pos="0.025 -0.045 0.01" size="0.0025 0.001" material="steel"/>
+    <geom type="cylinder" pos="0 0 0.096" size="0.017 0.006" material="steel"/>
+    <geom type="cylinder" pos="0 0 0.102" size="0.017 0.002" material="mint"/>
+    <body name="upper" pos="0 0 .116" euler="0 0 1.5707963267948966">
+      <joint name="shoulder" axis="0 0 1" armature=".003" damping=".03"/>
+      <geom type="cylinder" pos="0 0 0" size="0.019 0.012" material="snow"/>
+      <geom type="cylinder" pos="0 0 0.012" size="0.015 0.002" material="navy"/>
+      <geom type="cylinder" pos="0 0 0.014" size="0.008 0.0008" material="mint"/>
+      <geom type="box" pos="0.05 0 0" size="0.05 0.013 0.009" material="snow"/>
+      <geom type="box" pos="0.05 0 0.009" size="0.031 0.003 0.0007" material="navy"/>
+      <geom type="box" pos="0.027 0 0.01" size="0.001 0.003 0.0003" material="mint"/>
+      <geom type="box" pos="0.034 0 0.01" size="0.001 0.003 0.0003" material="mint"/>
+      <geom type="box" pos="0.041 0 0.01" size="0.001 0.003 0.0003" material="mint"/>
+      <geom type="cylinder" pos="0.1 0 0" size="0.015 0.011" material="snow"/>
+      <geom type="cylinder" pos="0.1 0 0.011" size="0.011 0.002" material="steel"/>
+      <geom type="cylinder" pos="0.1 0 0.013" size="0.007 0.001" material="navy"/>
+      <body name="forearm" pos="0.1 0 -.025">
+        <joint name="elbow" axis="0 0 1" armature=".0012" damping=".012"/>
+        <geom type="cylinder" pos="0 0 0" size="0.014 0.013" material="navy"/>
+        <geom type="cylinder" pos="0 0 0.009" size="0.0145 0.001" material="mint"/>
+        <geom type="box" pos="0.04 0 0" size="0.04 0.01 0.007" material="mint"/>
+        <geom type="box" pos="0.04 0 0.007" size="0.0232 0.004 0.0005" material="navy"/>
+        <geom type="cylinder" pos="0.08 0 0" size="0.012 0.012" material="navy"/>
+        <geom type="cylinder" pos="0.08 0 0.011" size="0.0124 0.001" material="mint"/>
+        <body name="carriage" pos="0.08 0 -.041" gravcomp="1">
+          <joint name="lift" type="slide" axis="0 0 1" range="-.046 .003" armature=".025"/>
+          <geom type="cylinder" pos="0 0 0.063" size="0.0048 0.046" material="steel"/>
+          <geom type="cylinder" pos="0 0 0.109" size="0.006 0.002" material="navy"/>
+          <body name="wrist" gravcomp="1" euler="0 0 -1.5707963267948966">
+            <joint name="yaw" axis="0 0 1" armature=".00025"/>
+            <geom type="cylinder" pos="0 0 0.021" size="0.008 0.004" material="snow"/>
+            <geom type="box" pos="0 0 0.0155" size="0.006 0.013 0.004" material="navy"/>
+            <geom type="box" pos="0 -0.013 0.0155" size="0.004 0.0004 0.0013" material="orange"/>
+            <site name="tcp" pos="0 0 0" size=".0007" rgba="0 0 0 0"/>
+            <body name="north" pos="0 0.01025 0" gravcomp="1">
+              <joint name="north_slide" type="slide" axis="0 -1 0" range="-.0005 .006" armature=".003"/>
+              <geom type="box" pos="0 0 0.008" size="0.003 0.00125 0.004" material="steel"/>
+              <geom type="box" pos="0 0 0" size="0.003 0.00125 0.0048" material="black" name="north_pad" class="solid" mass=".002" friction="1.8 .003 .0002" condim="4" solref=".002 1"/>
+            </body>
+            <body name="south" pos="0 -0.01025 0" gravcomp="1">
+              <joint name="south_slide" type="slide" axis="0 1 0" range="-.0005 .006" armature=".003"/>
+              <geom type="box" pos="0 0 0.008" size="0.003 0.00125 0.004" material="steel"/>
+              <geom type="box" pos="0 0 0" size="0.003 0.00125 0.0048" material="black" name="south_pad" class="solid" mass=".002" friction="1.8 .003 .0002" condim="4" solref=".002 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="part_A" pos="0.07 0.12 .0061">
+      <freejoint/>
+      <geom type="box" pos="0 0 0" size="0.006 0.006 0.006" material="red" name="block_A" group="2" class="solid" mass=".0015"/>
+    </body>
+    <body name="part_B" pos="0.12 0.06 .0061">
+      <freejoint/>
+      <geom type="box" pos="0 0 0" size="0.006 0.006 0.006" material="blue" name="block_B" group="2" class="solid" mass=".0015"/>
+    </body>
+    <body name="part_C" pos="0.22 0.05 .0061">
+      <freejoint/>
+      <geom type="box" pos="0 0 0" size="0.006 0.006 0.006" material="red" name="block_C" group="2" class="solid" mass=".0015"/>
+    </body>
+    <body name="part_D" pos="0.005 0.005 .0061">
+      <freejoint/>
+      <geom type="box" pos="0 0 0" size="0.006 0.006 0.006" material="blue" name="block_D" group="2" class="solid" mass=".0015"/>
+    </body>
+    <body name="part_E" pos="0.08 0.1 .0061">
+      <freejoint/>
+      <geom type="box" pos="0 0 0" size="0.006 0.006 0.006" material="red" name="block_E" group="2" class="solid" mass=".0015"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="drive_shoulder" joint="shoulder" kp="145" kv="1.7"/>
+    <position name="drive_elbow" joint="elbow" kp="85" kv="0.78"/>
+    <position name="drive_lift" joint="lift" kp="4200" kv="28"/>
+    <position name="drive_yaw" joint="yaw" kp="26" kv="0.17"/>
+    <position name="drive_north_slide" joint="north_slide" kp="340" kv="2.6"/>
+    <position name="drive_south_slide" joint="south_slide" kp="340" kv="2.6"/>
+  </actuator>
+</mujoco>
